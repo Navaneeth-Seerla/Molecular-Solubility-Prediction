@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Solubility Prediction</title>
+  </head>
+  <body>
+    <h2>Enter Molecular Descriptors</h2>
+    <form action="/predict" method="post">
+      <label>Molecular Weight:</label>
+      <input type="text" name="mw" /><br /><br />
+
+      <label>LogP:</label>
+      <input type="text" name="logp" /><br /><br />
+
+      <label>Num Rotatable Bonds:</label>
+      <input type="text" name="rot_bonds" /><br /><br />
+
+      <label>Aromatic Rings:</label>
+      <input type="text" name="aromatic_rings" /><br /><br />
+
+      <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction_text %}
+    <h3>{{ prediction_text }}</h3>
+    {% endif %}
+  </body>
+</html>
